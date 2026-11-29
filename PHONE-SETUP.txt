@@ -1,0 +1,25 @@
+RUN NETWISE ON YOUR PHONE
+
+The reviewer is a static website. It does not need an account or a database. Serve the extracted folder over HTTP; opening index.html directly from a ZIP preview may prevent its question data from loading.
+
+OPTION 1 — RUN IT ON ANDROID
+1. Install Termux from F-Droid.
+2. Download netwise-reviewer.zip to your phone and extract it in Downloads.
+3. In Termux, run:
+   termux-setup-storage
+   pkg update
+   pkg install python
+   cd ~/storage/downloads/netwise-reviewer
+   python -m http.server 8000 --bind 127.0.0.1
+   If your file manager extracted the ZIP into an extra folder, cd into the folder that contains index.html.
+4. Open Chrome and visit http://127.0.0.1:8000
+5. Load the site once while connected, then use Chrome's menu to install it or Add to Home screen. The site caches its questions and images for offline use after the first successful load.
+Keep Termux's server running while you use the site. Stop it with Ctrl+C when finished.
+
+OPTION 2 — USE IT ON ANY PHONE FROM A COMPUTER ON THE SAME WI-FI
+1. Extract the ZIP on your computer.
+2. Open a terminal in the extracted netwise-reviewer folder and run:
+   python3 -m http.server 8000 --bind 0.0.0.0
+3. Find your computer's local Wi-Fi IP address (for example, 192.168.1.25).
+4. On your phone, connected to the same Wi-Fi, open http://192.168.1.25:8000 and replace the example IP with your computer's address.
+This option works on Android and iPhone without putting the files directly on the phone. The computer must stay on and the server must remain running.
