@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 const CACHE_NAME = 'netwise-offline-v2';
+=======
+const CACHE_NAME = 'netwise-offline-v5';
+>>>>>>> 4bfaf48 (as)
 const SHELL = [
   './',
   './index.html',
